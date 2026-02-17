@@ -1,0 +1,216 @@
+@import "../../App.scss";
+
+.navbar {
+  padding: 16px 0 0 0;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+
+  &-brand {
+    font-size: 30px;
+    font-weight: 700;
+    @media screen and (max-width: 576px) { font-size: 20px; }
+  }
+
+  &-search {
+    align-items: stretch;
+    input {
+      width: 100%;
+      border: 0.5px solid rgba(0, 0, 0, 0.05);
+      height: 44px;
+      padding: 4px 16px;
+    }
+    .navbar-search-btn {
+      width: 60px;
+      background-color: $clr-gold;
+      color: $clr-white;
+    }
+  }
+
+  // 🔵 Categories Bar Fix for ALL screens
+  .navbar-bottom {
+    background-color: $clr-regal-blue;
+    padding: 8px 0;
+    margin-top: 14px;
+
+    .container {
+      display: flex;
+      align-items: center;
+      justify-content: flex-start; // Sab shuru se start hoga
+      overflow: hidden; 
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      overflow-x: auto; // 🟢 Swipe active for ALL screens
+      white-space: nowrap; // 🟢 Kabhi niche nahi girega (one line)
+      width: 100%;
+      scrollbar-width: none; // Firefox
+      -ms-overflow-style: none; // IE
+      
+      &::-webkit-scrollbar {
+        display: none; // Chrome/Safari (Clean look)
+      }
+
+      li {
+        margin: 0 12px;
+        flex-shrink: 0; // 🟢 Categories ko squeeze nahi hone dega
+
+        .nav-link {
+          color: $clr-white !important;
+          font-size: 13px;
+          font-weight: 600;
+          text-transform: uppercase;
+          transition: $transition;
+
+          &:hover {
+            color: $clr-gold !important;
+          }
+        }
+      }
+    }
+
+    // 🔴 In buttons ko hide kar rahe hain kyunki ab humein sidebar nahi chahiye
+    .navbar-show-btn, .navbar-hide-btn {
+      display: none !important;
+    }
+  }
+}
+
+// Mobile par search bar hide karne ka purana logic
+@media screen and (max-width: 768px) {
+  .navbar-top .navbar-search { display: none; }
+}
+
+.auth-btns {
+    margin-right: 20px;
+    
+    .login-btn {
+      background-color: $clr-gold;
+      color: $clr-white;
+      padding: 6px 15px;
+      border-radius: 4px;
+      font-size: 14px;
+      font-weight: 600;
+      transition: $transition;
+      &:hover { background-color: $clr-regal-blue; }
+    }
+  
+    .user-info {
+      gap: 10px;
+      .user-name {
+        font-weight: 600;
+        color: $clr-regal-blue;
+        text-transform: capitalize;
+      }
+      .logout-btn {
+        color: $clr-red; // Agar red color defined nahi to '#ff4d4d' use karein
+        font-size: 13px;
+        cursor: pointer;
+        text-decoration: underline;
+        &:hover { font-weight: bold; }
+      }
+    }
+  }
+
+ /* Dropdown Container */
+.user-dropdown-container {
+  position: relative;
+  
+  .user-info-toggle {
+    background: rgba(255, 255, 255, 0.1);
+    padding: 8px 15px;
+    border-radius: 50px;
+    transition: all 0.3s ease;
+    border: 1px solid transparent;
+
+    &:hover {
+      background: rgba(255, 255, 255, 0.2);
+      border-color: rgba(255, 255, 255, 0.3);
+    }
+
+    .user-name {
+      font-weight: 600;
+      margin-right: 8px;
+    }
+  }
+}
+
+/* Modern Dropdown Modal */
+.user-dropdown-modal {
+  position: absolute;
+  top: calc(100% + 10px);
+  right: 0;
+  width: 180px;
+  background: #ffffff;
+  border-radius: 12px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+  z-index: 1000;
+  overflow: hidden;
+  animation: slideDown 0.3s ease-out;
+
+  ul {
+    list-style: none;
+    padding: 8px 0;
+    margin: 0;
+
+    li {
+      padding: 10px 20px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      color: #333;
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.2s ease;
+
+      i {
+        width: 20px;
+        color: #666;
+        font-size: 16px;
+      }
+
+      a {
+        color: inherit;
+        text-decoration: none;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        width: 100%;
+      }
+
+      &:hover {
+        background-color: #f8f9fa;
+        color: #fbbf24; // Gold color on hover
+
+        i {
+          color: #fbbf24;
+        }
+      }
+
+      &.logout-item {
+        border-top: 1px solid #eee;
+        margin-top: 5px;
+        color: #e53e3e; // Red color for logout
+
+        i { color: #e53e3e; }
+
+        &:hover {
+          background-color: #fff5f5;
+        }
+      }
+    }
+  }
+}
+
+/* Animation for smooth entrance */
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

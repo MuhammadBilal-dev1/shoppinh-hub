@@ -1,0 +1,77 @@
+@import "../../App.scss";
+
+.category-items{
+  row-gap: 20px;
+  .category-item{
+    &-img{
+      border-radius: 10px;
+      overflow: hidden;
+    }
+    &-name{
+      padding: 12px 0;
+    }
+  }
+
+  @media screen and (min-width:576px) {
+    grid-template-columns: repeat(2, 1fr);
+    column-gap: 20px;
+  }
+
+  @media screen and (min-width:992px) {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  @media screen and (min-width:1200px) {
+    grid-template-columns: repeat(4, 1fr);
+  }
+  
+  @media screen and (min-width:1400px) {
+    grid-template-columns: repeat(5, 1fr);
+  }
+}
+
+.category-items {
+  // 🟢 Grid ko control karein taake 4 ya 5 items ek line mein aayein
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); 
+  gap: 20px;
+
+  .category-item {
+    background: #fff;
+    border-radius: 12px;
+    overflow: hidden;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+
+    &:hover {
+      transform: translateY(-5px);
+      .category-item-img img { transform: scale(1.1); }
+    }
+
+    .category-item-img {
+      position: relative;
+      height: 150px; // 🟢 Image ki height fix kar di
+      width: 100%;
+      overflow: hidden;
+
+      img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover; // 🟢 Image stretch nahi hogi, crop hogi
+        transition: transform 0.3s ease;
+      }
+    }
+
+    .category-item-name {
+      padding: 15px;
+      background: #fff;
+      text-align: center;
+      
+      h6 {
+        margin: 0;
+        font-weight: 600;
+        color: #333;
+      }
+    }
+  }
+}

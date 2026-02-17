@@ -1,0 +1,37 @@
+@import "../../App.scss";
+
+.hero-slider {
+  width: 100%;
+  margin-bottom: 20px;
+
+  .hero-slider-item {
+    height: 320px; // Thora height barha di taake professional lage
+    img {
+      height: 100%;
+      width: 100%;
+      object-fit: cover;
+    }
+  }
+
+  // Swiper Customization (Arrows and Dots)
+  .swiper-button-next, .swiper-button-prev {
+    color: #fff;
+    background: rgba(0, 0, 0, 0.2);
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    &::after { font-size: 18px; font-weight: bold; }
+    &:hover { background: rgba(0, 0, 0, 0.5); }
+  }
+
+  .swiper-pagination-bullet-active {
+    background: #ffc107; // Aapka Gold/Yellow theme
+  }
+}
+
+// Mobile Responsive
+@media (max-width: 768px) {
+  .hero-slider .hero-slider-item {
+    height: 200px;
+  }
+}

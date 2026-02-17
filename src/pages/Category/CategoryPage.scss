@@ -1,0 +1,22 @@
+@import "../../App.scss";
+
+.category-page {
+  min-height: 60vh;
+  background-color: $clr-ghost-white;
+
+  .breadcrumb {
+    font-size: 14px;
+    letter-spacing: 0.5px;
+    border-bottom: 1px solid rgba(0,0,0,0.05);
+    margin-bottom: 20px;
+  }
+
+  // SingleCategory ke titles ko yahan customize kar sakte hain
+  .section-title {
+    margin-bottom: 30px;
+    h3 {
+      border-left: 4px solid $clr-gold;
+      padding-left: 15px;
+    }
+  }
+}

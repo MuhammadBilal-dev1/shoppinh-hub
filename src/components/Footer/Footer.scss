@@ -1,0 +1,67 @@
+// @import "../../styles/variables"; // variables.scss ka path check kar lein
+
+.footer {
+  .footer-content {
+    gap: 40px;
+    grid-template-columns: repeat(4, 1fr);
+
+    @media screen and (max-width: 992px) {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    @media screen and (max-width: 576px) {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .footer-item {
+    &-title {
+      font-size: 18px;
+      margin-bottom: 20px;
+      position: relative;
+      padding-bottom: 10px;
+
+      &::after {
+        content: "";
+        position: absolute;
+        left: 0;
+        bottom: 0;
+        height: 2px;
+        width: 30px;
+        background-color: var(--clr-gold);
+      }
+    }
+
+    .footer-links {
+      li {
+        margin-bottom: 8px;
+        a {
+          color: rgba(255, 255, 255, 0.7);
+          font-size: 14px;
+          transition: var(--transition);
+
+          &:hover {
+            color: var(--clr-gold);
+            padding-left: 5px;
+          }
+        }
+      }
+    }
+
+    .footer-socials {
+      gap: 15px;
+      i {
+        font-size: 18px;
+        cursor: pointer;
+        transition: var(--transition);
+        &:hover {
+          color: var(--clr-gold);
+        }
+      }
+    }
+  }
+
+  .footer-bottom {
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+  }
+}
